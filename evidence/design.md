@@ -45,6 +45,9 @@ takes over: in for 4 seconds, out for 6, three slow cycles, then a quiet
 - Field 1280x480 logical, scaled to the window.
 - Dial centre (640, 252), ring radius 150. Three clusters at fixed
   relative angles on the ring; each cluster has a target angle in the sky.
+  The three solutions (ring rotations that line a cluster up) are 0.9,
+  2.11 and -0.89 rad, far apart on purpose: one turn settles one cluster,
+  never all three at once.
 - Drag: pointer angle around the dial centre turns the ring 1:1, then
   eased (inertia decays, max turn speed capped). Arrow keys: 0.55 rad/s.
 - Settle tolerance: within 0.07 rad (~4 degrees) of the target, held for
