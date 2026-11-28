@@ -89,10 +89,18 @@ input, render, shots, main. `game/index.html` under 1 MiB, `game/` 56 KiB.
   (repo public, repo owner, repo created after open, commit pushed,
   duplicate snapshot) are the finisher's job in the Box.
 
+## Finishing (SELESAI, run induk 05:53 WIB sesudah builder selesai)
+
+- **Usage re-export:** `evidence/muse-usage.jsonl`, 2 baris dari muse.db apa adanya, tanpa fabrikasi: 1 baris induk `37a50654-75dd-4fcd-9b73-e65710b34e86` (input 2.326.609, output 15.366) + 1 baris builder `8eabc75a-5759-4b02-8d36-568757167672` (input 6.486.290, output 48.846, message `0e0fb065-80db-4fb6-9b3b-70e66aefa7d4`, cocok persis agregat DB), model `ipnext/avocado-5.17-v2` per baris. Commit `814cb71dd79b073ab43f07f253f185396239f64b`.
+- **Rebundle (perintah sama persis + `--muse-usage`):** sesi builder `--session` + sesi induk `--parent-session`, `--no-discover --no-family`, `--system-prompt ~/workspace/system/system_prompt.md`, `--prompt-file evidence/prompt.txt --prompt-origin other`, `--prompt-via "scheduled make.fun screen-watch run (cron makefun-screen-watch) delegating this bounty build to a builder subagent"`, `--harness muse --provider meta --model muse-spark-1.3 --effort default`, `--mcp none`, `--out transcripts.tar.gz`. CLI melampirkan 1 usage row builder; baris induk dilewati (sesi induk bukan sesi Muse app terbundel, sesuai pola baku).
+- **Bundle v2 (SUBMIT):** `transcripts.tar.gz`, 296.991 bytes, sha256 `df7c8ff6fb3425180738e860a925315caf6ae076daccd3483c24a22f57a88a01`. Bundle v1 (sha `560fb771...`, 259.063 bytes) disimpan sebagai `evidence/bundle-v1.tar.gz`, JANGAN dipakai submit.
+- **Kit check v2** (`evidence/kit-check-2.json`, commit `814cb71`): **ok=true, failed=[]**, 14 passed, 5 skipped, 5 checked at submission. `thinking_priced` PASS (usage builder terlampir). Transcript gates lolos semua: reproduces, turns, revised, in-window, run record cocok.
+- **Pinned commit untuk finisher:** HEAD sesudah commit laporan ini (lihat `git log`); bundle v2 mem-pin commit `814cb71`.
+
 ## Finisher notes
 
 - Repo has NO remote yet; finisher creates `alvenze/lullock-bedtime-puzzle`
   on GitHub, pushes, sets About (homepage bounty URL + topic makefun).
-- Re-export usage (builder agent id above) + rebundle before submit.
+- Bundle SUBMIT adalah v2 sha `df7c8ff6...` di atas (bukan v1).
 - Do NOT submit twice; verify `/api/me` before staging.
 - No claim code exists yet (nothing submitted).
