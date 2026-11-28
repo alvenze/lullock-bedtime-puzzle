@@ -1,0 +1,6 @@
+kit/
+kit-extract/
+out/
+transcripts.tar.gz
+*.tar.gz
+.DS_Store
