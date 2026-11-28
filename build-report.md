@@ -80,7 +80,14 @@ input, render, shots, main. `game/index.html` under 1 MiB, `game/` 56 KiB.
   finisher/parent MUST re-export muse.db for agent
   `8eabc75a-5759-4b02-8d36-568757167672` and rebundle with `--muse-usage`
   before submitting, or kit check may warn on thinking_priced.
-- Kit check result: (filled in after the check run below)
+- Kit check result: run 2026-11-28T23:21:25Z on commit `4931e17`:
+  **14 passed, 0 failed, 5 skipped, 5 checked at submission** — "ok: every
+  check run here passes". Transcript gates all pass: reproduces 63.9%
+  (804/1258 lines authored, entrypoint main.ts 8 authored lines), turns 56,
+  priced (1 usage record), revised (test-cdp.mjs from 4 messages),
+  in-window, wellformed, run record matches. The 5 at-submission items
+  (repo public, repo owner, repo created after open, commit pushed,
+  duplicate snapshot) are the finisher's job in the Box.
 
 ## Finisher notes
 
