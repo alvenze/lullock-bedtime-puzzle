@@ -1,8 +1,8 @@
 # Lullock: the bedtime puzzle that dims you to sleep
 
-[![Lullock](https://img.shields.io/badge/game-Lullock-indigo)](https://make.fun/bounty/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95)
-[![No score, no timer](https://img.shields.io/badge/play-no%20score%2C%20no%20timer-8e9bb8)](https://make.fun/bounty/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95)
-[![Offline](https://img.shields.io/badge/runs-offline-5b7a6b)](https://make.fun/bounty/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95)
+![make.fun bounty](https://make.fun/badge/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95.svg)
+![make.fun rank](https://make.fun/badge/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95/alvenze/lullock-bedtime-puzzle/rank.svg)
+![make.fun reward](https://make.fun/badge/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95/alvenze/lullock-bedtime-puzzle/reward.svg)
 
 A complete, original, playable web app built for the make.fun bounty
 [Lullock: the bedtime puzzle that dims you to sleep](https://make.fun/bounty/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95).
