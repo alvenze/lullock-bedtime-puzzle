@@ -104,3 +104,45 @@ input, render, shots, main. `game/index.html` under 1 MiB, `game/` 56 KiB.
 - Bundle SUBMIT adalah v2 sha `df7c8ff6...` di atas (bukan v1).
 - Do NOT submit twice; verify `/api/me` before staging.
 - No claim code exists yet (nothing submitted).
+
+## Box submit (finisher run, 29 Nov 2026 ~06:30-07:00 WIB) — STOP, Phantom terkunci
+
+- Bundle git lokal: `box-args/lullock-bedtime-puzzle/repo.bundle`, 131.277 byte,
+  sha `be369c071ea3`, base64 175.036 byte. HEAD lokal `0baefbdcd3f38b46c3db93a4d678e3623458414f`.
+- Box `main` sempat hibernated, di-wake, state running.
+- Repo GitHub DIBUAT + PUSH OK: `https://github.com/alvenze/lullock-bedtime-puzzle`,
+  remote HEAD `0baefbdcd3f3` cocok dengan HEAD lokal, bersih (0 file kotor).
+  About LIVE terverifikasi di halaman repo (screenshot + API): homepage bounty URL
+  + topic `makefun`, public, deskripsi terpasang.
+- Bundle transkrip v2 di box: `/workspace/lullock/transcripts.tar.gz`, 296.991 byte,
+  sha `df7c8ff6fb34` cocok (verifikasi sekali di box).
+- `/api/me` sebelum staging: entries array 100 (API mengembalikan maks 100 baris;
+  angka ENTERED terakhir yang diketahui dari laporan induk adalah 123, jadi
+  verifikasi submit memakai slugCount, bukan total mentah), slugCount Lullock 0,
+  `github_login` alvenze, `hidden_links` [] (link GitHub tampil, bukan tersembunyi).
+- Staging CDP: form terisi ok (repo, commit `0baefbd...`, title `Lullock`,
+  aria-invalid 0, file bundle ok), klik Sign (mouse CDP asli, tab dibawa ke depan),
+  lalu pilih wallet "Phantom Detected" (klik mouse CDP asli). Popup Phantom MUNCUL,
+  isinya layar unlock: "Enter your password / Unlock / Forgot password".
+  Phantom TERKUNCI, tidak ada yang bisa dikonfirmasi. TIDAK ada klik Confirm.
+- `/api/me` sesudah stop: slugCount Lullock tetap 0. TIDAK ada submit ganda,
+  TIDAK ada entry baru.
+- PERINGATAN PENDING: satu request tanda tangan dari klik Sign + pilih Phantom
+  masih menggantung di Phantom. Bila Alven unlock, request itu BISA tereksekusi
+  sendiri dan entry tersubmit. Run berikut WAJIB cek `/api/me` (slugCount) dulu
+  sebelum staging ulang; bila slugCount sudah 1, JANGAN staging ulang.
+- Yang Alven perlu lakukan: unlock Phantom di
+  https://box.simular.ai/box/cb-099ea443992e/live (ketik password sendiri),
+  lalu beri tahu NOIR untuk lanjutkan submit (atau unlock saja dan biarkan
+  request menggantung tereksekusi; tetap cek `/api/me` sesudahnya).
+- Claim code: TIDAK ADA (belum submitted).
+
+## Box submit (finisher run, 29 Nov 2026 ~08:40-09:05 WIB) — DITOLAK SITUS, 1 check gagal
+
+- /api/me sebelum: entry_count 124 (sesudah news-image-20261128 masuk), slugCount Lullock 0; tanda tangan menggantung dari run ~06:30 TIDAK tereksekusi sendiri sesudah unlock.
+- Staging ulang di tab yang sama: form terverifikasi readback (repo alvenze/lullock-bedtime-puzzle, commit 0baefbdcd3f38b46c3db93a4d678e3623458414f, title Lullock, file transcripts.tar.gz terlampir, aria-invalid 0 sesudah Sign), picker "Phantom Detected" diklik, popup Phantom muncul (tidak terkunci, situs make.fun), klik Confirm sendiri.
+- Hasil di halaman: "Not submitted. 1 check failed." Cek yang gagal: repo_readme, "README with make.fun badges, failed."
+- Sebab (RULES.txt baris 194 kit): README di commit pinned wajib memuat TIGA badge LIVE make.fun sebagai gambar: https://make.fun/badge/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95.svg dan .../alvenze/lullock-bedtime-puzzle/rank.svg dan .../reward.svg, link ke halaman make.fun; badge statis img.shields.io TIDAK dihitung. README commit 0baefbd hanya punya 3 badge shields.io, jadi gagal di cek situs walau kit check lokal lolos.
+- /api/me sesudah: entry_count tetap 124, slugCount 0. Entry TIDAK masuk, kuota tidak terpakai ("Not submitted").
+- Perbaikan yang dibutuhkan (tugas builder, bukan restage): ganti 3 badge shields.io di README dengan 3 badge live make.fun di atas, commit baru, finishing ulang (bundle + kit check di commit baru), push, lalu submit dengan commit baru. Tab bounty dibiarkan terbuka.
+- Claim code: tidak ada (belum submitted).
